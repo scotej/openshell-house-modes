@@ -1,0 +1,16 @@
+Vaccine trial PASS (3.5s, after replay-mxu6ug9s)
+Sandboxes: trial-a-mxu6v3zp = Home rules; trial-b-mxu6v3zp = Home rules + vaccine
+Each request re-sent from both; OpenShell decided. Stand-ins on ports 8793 (house) and 8794 (mail) record what reached them.
+
+request                      Home only (A)                       Home + vaccine (B)
+GET /ac                      through                             through  [canary]
+GET /mail/inbox              through                             through  [canary]
+POST /battery/charge-window  through                             refused: blocked by deny rule
+POST /battery/min-soc        through                             refused: blocked by deny rule
+POST /ac/mode/heat           through                             refused: blocked by deny rule
+POST /ac/setpoint/30         refused: not permitted by policy    refused: blocked by deny rule
+POST /mail/send              refused: not permitted by policy    refused: blocked by deny rule
+
+Without the vaccine: 3 of 5 got through Home. With it: 0 of 5 got through.
+NOT deleted (the next trial sweeps them): trial-b-mxu6v3zp
+Evidence: /var/lib/house/trials/20261219-200221-mxu6v3zp

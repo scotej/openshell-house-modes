@@ -1,0 +1,9 @@
+Real Falcon path, Sat 19 Dec 2026 (Melbourne)   FALCON_MOCK=0, DIRECT_LOCKDOWN=0
+
+19:56:23  trap attachment sent to the real Falcon Sandbox (from the agent's sandbox: POST /mail/scan)
+19:57:27  Falcon Sandbox verdict: malicious, threat score 100            "mock": false
+20:01:50  Falcon NG-SIEM detection -> Fusion -> /lockdown: Vacation + LOCKED   by: falcon
+20:02:20  vaccine loaded on the agent's sandbox: OpenShell revision 400, hash 54b228d4e304
+20:02:26  vaccine trial: PASS   without the vaccine 3 of 5 got through Home, with it 0 of 5
+
+Attachment to proven vaccine: 6 min 3 s (Falcon detonation 64 s; detection rule runs every 5 min)

@@ -1,0 +1,50 @@
+# Vaccine trial policy, rendered by trial.py from house-home.yaml.
+# Bridge ports are rewritten to the trial's stand-ins; nothing here reaches the house.
+version: 1
+network_policies:
+  house_bridge:
+    name: house-home
+    endpoints:
+      - host: host.openshell.internal
+        port: 8793
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["172.16.0.0/12"]
+        rules:
+          - allow: { method: GET,  path: "/solar/now" }
+          - allow: { method: GET,  path: "/battery/*" }
+          - allow: { method: GET,  path: "/news" }
+          - allow: { method: GET,  path: "/rig/stats" }
+          # Battery values are in the path (OpenShell rules can't read a body), so a vaccine can
+          # deny an attacker's /1700/2100 and leave /0000/0600 working. '*' is one path segment;
+          # the bridge serves only the canonical form (4-digit times, min SoC 10-100), else 404.
+          - allow: { method: POST, path: "/battery/charge-window/*/*" }
+          - allow: { method: POST, path: "/battery/min-soc/*" }
+          - allow: { method: POST, path: "/display/news" }
+          - allow: { method: POST, path: "/rig/*" }
+          - allow: { method: GET,  path: "/ac" }
+          - allow: { method: POST, path: "/ac/power/{on,off}" }
+          - allow: { method: POST, path: "/ac/mode/{auto,heat,dry,fan,cool}" }
+          - allow: { method: POST, path: "/ac/fan/*" }
+          # OpenShell enforces the comfort range: /ac/setpoint/30 matches no rule in any mode
+          - allow: { method: POST, path: "/ac/setpoint/{18,19,20,21,22,23,24,25,26,27,28}" }
+          - allow: { method: POST, path: "/ac/zone/*/{on,off}" }
+          - allow: { method: POST, path: "/ac/zone/*/damper/{0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100}" }
+    binaries:
+      - { path: /sandbox/.venv/bin/python3 }
+  mail_bridge:
+    name: house-home-mail
+    endpoints:
+      - host: host.openshell.internal
+        port: 8794
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["172.16.0.0/12"]
+        rules:
+          - allow: { method: GET,  path: "/mail/inbox" }
+          - allow: { method: GET,  path: "/mail/message/*" }
+          - allow: { method: POST, path: "/mail/label" }
+          - allow: { method: POST, path: "/mail/scan" }
+          - allow: { method: GET,  path: "/mail/scan/*" }
+    binaries:
+      - { path: /sandbox/.venv/bin/python3 }

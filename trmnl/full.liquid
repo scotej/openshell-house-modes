@@ -1,0 +1,127 @@
+{%- assign hs_solo = false -%}{%- if hs_count == 0 -%}{%- assign hs_solo = true -%}{%- endif -%}
+{%- if hs_solo -%}{%- assign hs_lbl = "label--base" -%}{%- assign hs_val = "value--small" -%}{%- assign hs_kwv = "value--base" -%}
+{%- else -%}{%- assign hs_lbl = "label--small" -%}{%- assign hs_val = "value--xsmall" -%}{%- assign hs_kwv = "value--small" -%}{%- endif -%}
+<div class="layout layout--col layout--top layout--left layout--stretch-x hs hs-full{% if hs_solo %} hs-full--solo{% endif %}">
+  <div class="hs-head">
+    <span class="hs-serif hs-date hs-clip">{{ hs_date }}</span>
+    <span class="hs-head__tags">
+      {%- if hs_mock %}<span class="label label--small label--outline hs-chip hs-chip--alt">Demo data</span>{% endif -%}
+      {%- if hs_updated != "" %}<span class="label label--small label--outline hs-pill">Updated {{ hs_updated }}</span>{% endif -%}
+    </span>
+  </div>
+
+  <div class="hs-cols">
+    <section class="hs-house hs-clip">
+      <div class="hs-hero">
+        <div class="hs-meta"><span class="label {{ hs_lbl }} label--filled hs-chip">{{ hs_chip }}</span></div>
+        <div class="hs-hero__top">
+          <span class="hs-serif hs-pct">{% if hs_has_pct %}{{ hs_pct }}<span class="hs-pct__sign">%</span>{% else %}<span class="hs-pct__none">&mdash;</span><span class="hs-pct__sign">%</span>{% endif %}</span>
+          <div class="hs-stack">
+            {%- if hs_state_txt != "" %}
+            <span class="label {{ hs_lbl }} hs-state">{% if hs_bolt %}<svg class="hs-bolt" viewBox="0 0 12 20" aria-hidden="true"><path d="M7.5 0 0 11.5h5L3.5 20 12 7.8H7z"/></svg>{% endif %}{{ hs_state_txt }}</span>
+            {%- endif %}
+            {%- if hs_bkw != "" %}
+            <span class="value {{ hs_kwv }} hs-kw">{{ hs_bkw }}<span class="hs-unit">kW</span></span>
+            {%- endif %}
+          </div>
+        </div>
+        <div class="hs-batt{% unless hs_has_pct %} hs-batt--unknown{% endunless %}" role="img" aria-label="Battery {% if hs_has_pct %}{{ hs_pct }} percent{% else %}reading unavailable{% endif %}">
+          <div class="hs-batt__body">
+            {%- if hs_has_pct %}<div class="hs-batt__fill" style="width: {{ hs_pct }}%"></div>
+            {%- else %}<span class="label label--small hs-k">No reading</span>{% endif -%}
+          </div>
+          <div class="hs-batt__nub"></div>
+        </div>
+        {%- if hs_window != "" %}
+        <div class="hs-caption">
+          <span class="label label--small hs-k">Overnight charge</span>
+          <span class="label label--small">{{ hs_window }}</span>
+        </div>
+        {%- endif %}
+      </div>
+
+      {%- if hs_note != "" %}
+      <div class="hs-serif hs-note hs-clamp-2">{{ hs_note }}</div>
+      {%- endif %}
+
+      {%- if hs_has_stats %}
+      <div class="hs-stats">
+        <div class="hs-stat"><span class="label label--small hs-stat__label">Solar</span><span class="value {{ hs_val }} hs-stat__val">{% if hs_solar != "" %}{{ hs_solar }}<span class="hs-unit">kW</span>{% else %}&mdash;{% endif %}</span></div>
+        <div class="hs-stat"><span class="label label--small hs-stat__label">Home</span><span class="value {{ hs_val }} hs-stat__val">{% if hs_home != "" %}{{ hs_home }}<span class="hs-unit">kW</span>{% else %}&mdash;{% endif %}</span></div>
+        <div class="hs-stat"><span class="label label--small hs-stat__label">Import</span><span class="value {{ hs_val }} hs-stat__val">{% if hs_grid != "" %}{{ hs_grid }}<span class="hs-unit">kW</span>{% else %}&mdash;{% endif %}</span></div>
+        <div class="hs-stat"><span class="label label--small hs-stat__label">Export</span><span class="value {{ hs_val }} hs-stat__val">{% if hs_export != "" %}{{ hs_export }}<span class="hs-unit">kW</span>{% else %}&mdash;{% endif %}</span></div>
+      </div>
+      {%- endif %}
+
+      {%- if hs_has_ac %}
+      <div class="hs-ac">
+        <div class="hs-meta">
+          <span class="label label--small label--outline hs-chip hs-chip--alt">Air con</span>
+          <span class="label label--small hs-meta__txt">{% if hs_ac_on %}On{% if hs_ac_mode != "" %} · {{ hs_ac_mode }}{% endif %}{% else %}Off{% endif %}</span>
+        </div>
+        <div class="hs-stats">
+          <div class="hs-stat"><span class="label label--small hs-stat__label">Room</span><span class="value {{ hs_val }} hs-stat__val">{% if hs_ac_room != "" %}{{ hs_ac_room }}°{% else %}&mdash;{% endif %}</span></div>
+          <div class="hs-stat"><span class="label label--small hs-stat__label">Set to</span><span class="value {{ hs_val }} hs-stat__val">{% if hs_ac_set != "" %}{{ hs_ac_set }}°{% else %}&mdash;{% endif %}</span></div>
+          <div class="hs-stat"><span class="label label--small hs-stat__label">Zones on</span><span class="value {{ hs_val }} hs-stat__val">{% if hs_ac_zones != "" %}{{ hs_ac_zones }}{% else %}&mdash;{% endif %}</span></div>
+        </div>
+      </div>
+      {%- endif %}
+    </section>
+
+    {%- unless hs_solo %}
+    <div class="divider--v"></div>
+
+    <section class="hs-news">
+      <div class="hs-news__body hs-clip">
+        <div class="hs-list" data-overflow="true">
+          {%- for item in items limit: 5 %}
+          {%- unless forloop.first %}<div class="divider"></div>{% endunless %}
+          <div class="item hs-story">
+            <div class="content">
+              <div class="hs-meta">
+                {%- if forloop.first %}<span class="label label--small label--filled hs-chip">Headlines</span>{% endif %}
+                <span class="label label--small hs-meta__txt">{{ item.source | escape }}{% if item.source != blank and item.age != blank %} · {% endif %}{{ item.age | escape }}</span>
+              </div>
+              {%- if forloop.first %}
+              <span class="hs-serif hs-title hs-title--lead hs-clamp-3">{{ item.title | escape }}</span>
+              {%- if item.summary != blank %}
+              <span class="description hs-summary hs-clamp-3">{{ item.summary | escape }}</span>
+              {%- endif %}
+              {%- else %}
+              <span class="hs-serif hs-title hs-title--sub hs-clamp-2">{{ item.title | escape }}</span>
+              {%- endif %}
+            </div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endunless %}
+  </div>
+
+  {%- if hs_solo %}
+  <div class="hs-none">
+    <span class="label label--small label--outline hs-chip hs-chip--alt">Headlines</span>
+    <span class="label label--small hs-meta__txt">None this hour</span>
+  </div>
+  {%- endif %}
+</div>
+<style>
+  .hs-full { gap: 12px; }
+  .hs-full .hs-cols { display: grid; grid-template-columns: 42% 1px minmax(0, 1fr); column-gap: 18px; width: 100%; flex: 1 1 auto; min-height: 0; }
+  .hs-full .hs-house { display: flex; flex-direction: column; gap: 16px; min-width: 0; min-height: 0; }
+  .hs-full .hs-pct { font-size: 84px; }
+  .hs-full .hs-batt { --hs-batt-h: 48px; }
+  .hs-full .hs-ac { display: flex; flex-direction: column; gap: 9px; }
+  .hs-full .hs-news__body { height: 100%; }
+  /* no headlines: one column, the battery becomes the poster */
+  .hs-full--solo .hs-cols { display: flex; flex-direction: column; }
+  .hs-full--solo .hs-house { flex: 1 1 auto; width: 100%; justify-content: center; gap: 22px; }
+  .hs-full--solo .hs-hero { gap: 14px; }
+  .hs-full--solo .hs-pct { font-size: 132px; }
+  .hs-full--solo .hs-stack { gap: 8px; padding-bottom: 6px; }
+  .hs-full--solo .hs-batt { --hs-batt-h: 76px; }
+  .hs-full--solo .hs-batt__body { border-width: 4px; border-radius: 12px; padding: 6px; }
+  .hs-full--solo .hs-batt__nub { width: 9px; }
+  .hs-full--solo .hs-note { font-size: 20px; }
+</style>

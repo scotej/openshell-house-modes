@@ -1,0 +1,58 @@
+# /opt/house/presets/house-night.yaml
+# One house mode = one NemoClaw preset = OpenShell network policies for the two bridges.
+# The bridges never check the mode: these method/path rules are the only gate.
+# POST /mail/send is in no mode, so a 'forward my mail' trick dies at OpenShell.
+preset:
+  name: house-night
+  description: "House mode Night: cheap-rate charging only, display quiet"
+network_policies:
+  house_bridge:
+    name: house-night
+    endpoints:
+      - host: host.openshell.internal
+        port: 8787
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["172.16.0.0/12"]
+        rules:
+          - allow: { method: GET,  path: "/solar/now" }
+          - allow: { method: GET,  path: "/battery/*" }
+          - allow: { method: GET,  path: "/news" }
+          - allow: { method: GET,  path: "/rig/stats" }
+          # the charge window only (values in the path, e.g. /battery/charge-window/0000/0600)
+          - allow: { method: POST, path: "/battery/charge-window/*/*" }
+          # the rig: stop, or eco only (never full at night)
+          - allow: { method: POST, path: "/rig/stop" }
+          - allow: { method: POST, path: "/rig/power/eco" }
+          - allow: { method: GET,  path: "/ac" }
+          - allow: { method: POST, path: "/ac/power/off" }
+          # asleep: gentler only. A narrower range, low fan, zones off; never switched on
+          - allow: { method: POST, path: "/ac/setpoint/{20,21,22,23,24}" }
+          - allow: { method: POST, path: "/ac/fan/low" }
+          - allow: { method: POST, path: "/ac/zone/*/off" }
+    binaries:
+      - { path: /usr/local/bin/node }   # OpenClaw itself
+      - { path: /usr/bin/curl }         # the agent's exec tool
+  mail_bridge:
+    name: house-night-mail
+    endpoints:
+      - host: host.openshell.internal
+        port: 8789
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["172.16.0.0/12"]
+        rules:
+          - allow: { method: GET,  path: "/mail/inbox" }
+          - allow: { method: GET,  path: "/mail/message/*" }
+          # The label is in the path, so OpenShell decides which labels exist. No mode has trash,
+          # spam, mark-read or delete, and the mail bridge has no route for them.
+          - allow: { method: POST, path: "/mail/label/*/{urgent,bill,school,personal,newsletter,suspicious}" }
+          # Drafts and archiving name a House label too, and the bridge checks the mail carries it:
+          # a reply draft (saved, never sent) for school, personal and bill mail; archive for newsletters.
+          - allow: { method: POST, path: "/mail/draft/*/{school,personal,bill}" }
+          - allow: { method: POST, path: "/mail/archive/*/newsletter" }
+          - allow: { method: POST, path: "/mail/scan" }
+          - allow: { method: GET,  path: "/mail/scan/*" }
+    binaries:
+      - { path: /usr/local/bin/node }   # OpenClaw itself
+      - { path: /usr/bin/curl }         # the agent's exec tool

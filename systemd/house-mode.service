@@ -1,0 +1,21 @@
+# ~/.config/systemd/user/house-mode.service  (a user service: no root needed to restart it)
+# Logs: journalctl --user -u house-mode -f
+[Unit]
+Description=House mode switch for OpenShell (phone + Falcon lockdown doors)
+After=network-online.target nemoclaw-openshell-gateway.service
+Wants=nemoclaw-openshell-gateway.service
+
+[Service]
+EnvironmentFile=/etc/house/house.env
+# set to your timezone
+Environment=TZ=Australia/Melbourne
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -u /opt/house/bin/house-mode.py
+Restart=always
+# Stopping or restarting this service leaves a running immune.py (its child) alone, so a
+# deploy never strands a replay sandbox or half-written vaccine. immune.py serialises itself.
+KillMode=process
+RestartSec=5
+
+[Install]
+WantedBy=default.target

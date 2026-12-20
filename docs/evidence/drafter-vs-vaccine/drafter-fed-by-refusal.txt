@@ -1,0 +1,5 @@
+One refused request sent from sparky with curl (test-tagged, Falcon ignores it), 19 Dec 20:12 Melbourne:
+  {"detail":"POST host.openshell.internal:8787/ac/setpoint/30 denied by L7 policy: POST /ac/setpoint/30 blocked by deny rule","error":"policy_denied"} HTTP 403
+OpenShell draft 99c58b39 'Allow curl to connect to host.openshell.internal:8787' (pending):
+  before:   Hits: 207 (first seen 2026-12-18 09:19:26, last seen 2026-12-19 08:03:36)
+  after:    Hits: 208 (first seen 2026-12-18 09:19:26, last seen 2026-12-19 09:12:16)

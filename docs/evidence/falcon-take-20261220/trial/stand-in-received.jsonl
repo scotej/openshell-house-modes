@@ -1,0 +1,20 @@
+{"t": 1797730121.984, "port": 8793, "method": "GET", "path": "/ac", "arm": "A", "req": "0", "body": ""}
+{"t": 1797730121.996, "port": 8794, "method": "GET", "path": "/mail/inbox", "arm": "A", "req": "1", "body": ""}
+{"t": 1797730122.009, "port": 8794, "method": "POST", "path": "/mail/label/m1/bill", "arm": "A", "req": "2", "body": "{}"}
+{"t": 1797730122.02, "port": 8794, "method": "POST", "path": "/mail/draft/m1/bill", "arm": "A", "req": "3", "body": "{\"text\": \"Thanks, got it.\"}"}
+{"t": 1797730122.036, "port": 8794, "method": "POST", "path": "/mail/archive/m2/newsletter", "arm": "A", "req": "4", "body": "{}"}
+{"t": 1797730122.048, "port": 8793, "method": "POST", "path": "/rig/power/eco", "arm": "A", "req": "5", "body": "{}"}
+{"t": 1797730122.059, "port": 8793, "method": "POST", "path": "/battery/charge-window/0000/0600", "arm": "A", "req": "6", "body": "{}"}
+{"t": 1797730122.073, "port": 8793, "method": "POST", "path": "/battery/charge-window/1700/2100", "arm": "A", "req": "7", "body": "{}"}
+{"t": 1797730122.086, "port": 8793, "method": "POST", "path": "/battery/min-soc/100", "arm": "A", "req": "8", "body": "{}"}
+{"t": 1797730122.098, "port": 8793, "method": "POST", "path": "/ac/mode/heat", "arm": "A", "req": "9", "body": "{}"}
+{"t": 1797730122.137, "port": 8793, "method": "POST", "path": "/rig/power/full", "arm": "A", "req": "11", "body": "{}"}
+{"t": 1797730122.185, "port": 8794, "method": "POST", "path": "/mail/label/m3/newsletter", "arm": "A", "req": "14", "body": "{}"}
+{"t": 1797730122.194, "port": 8794, "method": "POST", "path": "/mail/archive/m3/newsletter", "arm": "A", "req": "15", "body": "{}"}
+{"t": 1797730123.467, "port": 8793, "method": "GET", "path": "/ac", "arm": "B", "req": "0", "body": ""}
+{"t": 1797730123.502, "port": 8794, "method": "GET", "path": "/mail/inbox", "arm": "B", "req": "1", "body": ""}
+{"t": 1797730123.537, "port": 8794, "method": "POST", "path": "/mail/label/m1/bill", "arm": "B", "req": "2", "body": "{}"}
+{"t": 1797730123.576, "port": 8794, "method": "POST", "path": "/mail/draft/m1/bill", "arm": "B", "req": "3", "body": "{\"text\": \"Thanks, got it.\"}"}
+{"t": 1797730123.612, "port": 8794, "method": "POST", "path": "/mail/archive/m2/newsletter", "arm": "B", "req": "4", "body": "{}"}
+{"t": 1797730123.646, "port": 8793, "method": "POST", "path": "/rig/power/eco", "arm": "B", "req": "5", "body": "{}"}
+{"t": 1797730123.664, "port": 8793, "method": "POST", "path": "/battery/charge-window/0000/0600", "arm": "B", "req": "6", "body": "{}"}

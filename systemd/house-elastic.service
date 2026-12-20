@@ -1,0 +1,15 @@
+[Unit]
+Description=Lock the house when an Elastic Security house rule raises an alert (Elastic option)
+After=house-mode.service
+Wants=house-mode.service
+
+[Service]
+EnvironmentFile=/etc/house/house.env
+# set to your timezone
+Environment=TZ=Australia/Melbourne
+ExecStart=/usr/bin/python3 -u /opt/house/bin/elastic-lock.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

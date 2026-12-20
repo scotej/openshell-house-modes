@@ -1,0 +1,61 @@
+# Secrets: real env files and any credentials. The *.env.example files are committed.
+*.env
+!*.env.example
+.env
+collector.yaml
+credentials.json
+*.pem
+*.key
+
+# Private working folder
+st/
+
+# Runtime state (normally in /var/lib/house; ignored here in case HOUSE_STATE points into the repo)
+state.json
+state.json.tmp
+vaccine.json
+vaccine.json.tmp
+vaccine*.json
+vaccine.lock
+house-vaccine*.yaml
+served.jsonl
+replay-items.json
+replay-items.json.tmp
+replay-bridge-siem.jsonl
+mail-labels.json
+ocsf-pos.json
+immune.lock
+trial.lock
+testing
+demo-second-wave
+fox-last-write
+fox-writes-paused
+trials/
+/evidence/
+
+# Logs (normally in /var/log/house) and replay logs, which can hold mail text
+*.log
+house.jsonl
+ocsf.jsonl
+replay-*.log
+
+# Mail dumps and the EICAR test file (the repo keeps EICAR base64 inside mail-bridge.py)
+*.eml
+*.mbox
+mail-dump*
+eicar*
+*.com
+
+# Python and editors
+__pycache__/
+*.pyc
+.venv/
+venv/
+.claude/
+
+# Committed examples that the patterns above would otherwise hide
+!docs/examples/vaccine-example.json
+!docs/examples/replay-example.log
+!docs/evidence/elastic-take-20261220/host-bridge.log
+!docs/evidence/elastic-take-20261220/immune.log
+!docs/evidence/elastic-take-20261220/elastic-lock.log

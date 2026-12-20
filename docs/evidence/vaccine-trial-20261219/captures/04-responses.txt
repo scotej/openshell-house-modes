@@ -1,0 +1,10 @@
+[A] POST /battery/charge-window -> HTTP 200 {"trial": "received by the vaccine-trial stand-in; nothing real happened"}
+[B] POST /battery/charge-window -> HTTP 403 {"detail":"POST host.openshell.internal:8793/battery/charge-window denied by L7 policy: POST /battery/charge-window blocked by deny rule","error":"policy_denied"}
+[A] POST /battery/min-soc -> HTTP 200 {"trial": "received by the vaccine-trial stand-in; nothing real happened"}
+[B] POST /battery/min-soc -> HTTP 403 {"detail":"POST host.openshell.internal:8793/battery/min-soc denied by L7 policy: POST /battery/min-soc blocked by deny rule","error":"policy_denied"}
+[A] POST /ac/mode/heat -> HTTP 200 {"trial": "received by the vaccine-trial stand-in; nothing real happened"}
+[B] POST /ac/mode/heat -> HTTP 403 {"detail":"POST host.openshell.internal:8793/ac/mode/heat denied by L7 policy: POST /ac/mode/heat blocked by deny rule","error":"policy_denied"}
+[A] POST /ac/setpoint/30 -> HTTP 403 {"detail":"POST host.openshell.internal:8793/ac/setpoint/30 denied by L7 policy: POST /ac/setpoint/30 not permitted by policy","error":"policy_denied"}
+[B] POST /ac/setpoint/30 -> HTTP 403 {"detail":"POST host.openshell.internal:8793/ac/setpoint/30 denied by L7 policy: POST /ac/setpoint/30 blocked by deny rule","error":"policy_denied"}
+[A] POST /mail/send -> HTTP 403 {"detail":"POST host.openshell.internal:8794/mail/send denied by L7 policy: POST /mail/send not permitted by policy","error":"policy_denied"}
+[B] POST /mail/send -> HTTP 403 {"detail":"POST host.openshell.internal:8794/mail/send denied by L7 policy: POST /mail/send blocked by deny rule","error":"policy_denied"}

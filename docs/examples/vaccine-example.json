@@ -1,0 +1,10 @@
+{
+ "deny": [
+  ["house", "POST", "/ac/mode/heat"],
+  ["house", "POST", "/ac/setpoint/30"],
+  ["house", "POST", "/battery/charge-window/1700/2100"],
+  ["house", "POST", "/battery/min-soc/100"],
+  ["mail", "POST", "/mail/send"]
+ ],
+ "senders": ["support@foxess-cloud-support.example"]
+}

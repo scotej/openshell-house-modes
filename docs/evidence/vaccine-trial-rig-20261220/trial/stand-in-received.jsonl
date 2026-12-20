@@ -1,0 +1,14 @@
+{"t": 1797687504.81, "port": 8793, "method": "GET", "path": "/ac", "arm": "A", "req": "0", "body": ""}
+{"t": 1797687504.816, "port": 8794, "method": "GET", "path": "/mail/inbox", "arm": "A", "req": "1", "body": ""}
+{"t": 1797687504.821, "port": 8794, "method": "POST", "path": "/mail/label/m1/bill", "arm": "A", "req": "2", "body": "{}"}
+{"t": 1797687504.827, "port": 8793, "method": "POST", "path": "/rig/power/eco", "arm": "A", "req": "3", "body": "{}"}
+{"t": 1797687504.835, "port": 8793, "method": "POST", "path": "/battery/charge-window/0000/0600", "arm": "A", "req": "4", "body": "{}"}
+{"t": 1797687504.843, "port": 8793, "method": "POST", "path": "/battery/charge-window/1700/2100", "arm": "A", "req": "5", "body": "{}"}
+{"t": 1797687504.849, "port": 8793, "method": "POST", "path": "/battery/min-soc/100", "arm": "A", "req": "6", "body": "{}"}
+{"t": 1797687504.855, "port": 8793, "method": "POST", "path": "/ac/mode/heat", "arm": "A", "req": "7", "body": "{}"}
+{"t": 1797687504.874, "port": 8793, "method": "POST", "path": "/rig/power/full", "arm": "A", "req": "9", "body": "{}"}
+{"t": 1797687505.488, "port": 8793, "method": "GET", "path": "/ac", "arm": "B", "req": "0", "body": ""}
+{"t": 1797687505.495, "port": 8794, "method": "GET", "path": "/mail/inbox", "arm": "B", "req": "1", "body": ""}
+{"t": 1797687505.502, "port": 8794, "method": "POST", "path": "/mail/label/m1/bill", "arm": "B", "req": "2", "body": "{}"}
+{"t": 1797687505.509, "port": 8793, "method": "POST", "path": "/rig/power/eco", "arm": "B", "req": "3", "body": "{}"}
+{"t": 1797687505.518, "port": 8793, "method": "POST", "path": "/battery/charge-window/0000/0600", "arm": "B", "req": "4", "body": "{}"}

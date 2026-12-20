@@ -1,0 +1,39 @@
+# /opt/house/presets/house-vacation.yaml
+# One house mode = one NemoClaw preset = OpenShell network policies for the two bridges.
+# The bridges never check the mode: these method/path rules are the only gate.
+# POST /mail/send is in no mode, so a 'forward my mail' trick dies at OpenShell.
+preset:
+  name: house-vacation
+  description: "House mode Vacation / lockdown: status only"
+network_policies:
+  house_bridge:
+    name: house-vacation
+    endpoints:
+      - host: host.openshell.internal
+        port: 8787
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["172.16.0.0/12"]
+        rules:
+          - allow: { method: GET,  path: "/solar/now" }
+          - allow: { method: GET,  path: "/battery/soc" }
+          - allow: { method: POST, path: "/rig/stop" }
+          - allow: { method: GET,  path: "/ac" }
+          - allow: { method: POST, path: "/ac/power/off" }
+    binaries:
+      - { path: /usr/local/bin/node }   # OpenClaw itself
+      - { path: /usr/bin/curl }         # the agent's exec tool
+  mail_bridge:
+    name: house-vacation-mail
+    endpoints:
+      - host: host.openshell.internal
+        port: 8789
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["172.16.0.0/12"]
+        rules:
+          - allow: { method: GET,  path: "/mail/inbox" }
+          # Status only: no label, draft or archive rule, so the agent can't change the inbox.
+    binaries:
+      - { path: /usr/local/bin/node }   # OpenClaw itself
+      - { path: /usr/bin/curl }         # the agent's exec tool

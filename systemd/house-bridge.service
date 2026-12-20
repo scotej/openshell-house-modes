@@ -1,0 +1,17 @@
+# ~/.config/systemd/user/house-bridge.service  (a user service: no root needed to restart it)
+# Logs: journalctl --user -u house-bridge -f
+[Unit]
+Description=House bridge (battery, news, display, AC, rig) for the OpenShell house agent
+After=network-online.target
+
+[Service]
+EnvironmentFile=/etc/house/bridge.env
+# set to your timezone
+Environment=TZ=Australia/Melbourne
+# /opt/house/venv has the one third-party library (airtouch2, for the AC); deploy.sh makes it
+ExecStart=/opt/house/venv/bin/python3 -u /opt/house/bin/house-bridge.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,23 @@
+{
+ "kibana.alert.rule.name": "House: malicious mail attachment",
+ "@timestamp": "2026-12-20T09:44:17.294Z",
+ "data_stream": {
+  "dataset": "house.events"
+ },
+ "file_name": "firmware-notice.com",
+ "host": {
+  "name": "house-vm"
+ },
+ "house": "malware_verdict",
+ "mail_id": "m3",
+ "mock": false,
+ "scanner": "elastic",
+ "threat_score": 100,
+ "verdict": "malicious",
+ "kibana.alert.original_time": "2026-12-20T09:43:55.492Z",
+ "kibana.alert.workflow_status": "open",
+ "kibana.alert.severity": "critical",
+ "kibana.alert.risk_score": 99,
+ "kibana.alert.rule.rule_id": "house-malicious-mail-attachment",
+ "kibana.alert.uuid": "710d5badf15ab429b14673b0354c600131f11bebab5f2ad3960486eb8cd702de"
+}

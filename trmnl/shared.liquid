@@ -1,0 +1,200 @@
+{%- comment -%}
+  House: shared markup. TRMNL prepends this to every layout (Markup Editor "Shared" tab,
+  shared.liquid in an exported zip) and parses the two as one template, so the styles
+  and the assigns below are in scope for full, half_horizontal, half_vertical and quadrant.
+
+  Merge variables (pushed hourly by the house bridge):
+    date, updated, note, battery{pct,state,kw}, solar_kw, home_kw, grid_kw, export_kw,
+    charge_window, ac{power,mode,setpoint,room,zones_on,zones} or null, items[], mock
+  Any of them may be missing or empty.
+{%- endcomment -%}
+<style>
+  /* Literata (SIL OFL 1.1, Google Fonts): a serif drawn for e-reading. font-display: swap,
+     so text is never invisible: if the font is slow or blocked, a system serif is used and
+     the CSS line clamps reflow around it. */
+  @font-face { font-family: "Literata"; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Literata"; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J__WTFCW.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  /* Only pure black and white in custom CSS on 1-bit panels: greys come from framework classes
+     (divider, divider--v), which paint as clean dither patterns. The one grey (#555, an exact
+     level on 2-bit and 4-bit panels) is scoped to .screen--2bit and .screen--4bit. */
+  .hs { --hs-serif: "Literata", "Source Serif 4", Georgia, "Liberation Serif", "Times New Roman", "DejaVu Serif", serif; color: #000; }
+  .hs-serif { font-family: var(--hs-serif); font-optical-sizing: auto; letter-spacing: 0; word-spacing: 0.1em; color: #000; }
+  /* push the serif's anti-aliased edge pixels toward black or white before the panel conversion:
+     a 50% threshold gives the same result, a dithered conversion gets cleaner edges */
+  .hs-serif { background: #fff; filter: contrast(3); }
+  /* CSS line clamps: they reflow if the web font arrives late, so lines break on words.
+     Headline leading is tighter than the serif's ink, so a clipped box would shave the
+     descenders off its last line. overflow: clip with a small overflow-clip-margin lets
+     those descenders paint, while the next (hidden) line's ink still starts below the margin.
+     Browsers without overflow: clip keep overflow: hidden. */
+  .hs-clamp-2, .hs-clamp-3, .hs-clip { overflow: hidden; overflow: clip; overflow-clip-margin: 2px; }
+  .hs-clamp-2, .hs-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; }
+  .hs-clamp-2 { -webkit-line-clamp: 2; } .hs-clamp-3 { -webkit-line-clamp: 3; }
+
+  /* header: serif date, thin rule, rounded "Updated" pill */
+  .hs-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding-bottom: 5px; border-bottom: 1px solid #000; flex: none; }
+  .hs-date { font-size: 21px; font-weight: 600; line-height: 1.35; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
+  .hs-head__tags { display: flex; align-items: center; gap: 6px; flex: none; }
+  .hs-pill { border-radius: 999px; padding: 1px 10px 0; white-space: nowrap; }
+
+  /* chips: crisp rectangles like the news brief's tags; meta: tiny uppercase, letter-spaced */
+  .hs-chip { text-transform: uppercase; letter-spacing: 1px; padding: 1px 5px 0; border-radius: 2px; flex: none; white-space: nowrap; }
+  /* secondary chip: outlined on 1-bit, a solid grey tag where the panel can show grey */
+  .screen--2bit .hs-chip--alt, .screen--4bit .hs-chip--alt { background: #555; border-color: #555; color: #fff; }
+  .hs-meta { display: flex; align-items: center; gap: 7px; min-width: 0; white-space: nowrap; }
+  .hs-meta__txt { text-transform: uppercase; letter-spacing: 1px; overflow: hidden; text-overflow: ellipsis; }
+
+  /* battery hero: big % on the left, state stack on the right, the gauge underneath */
+  .hs-hero { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .hs-hero__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; width: 100%; }
+  .hs-pct { font-weight: 600; line-height: 0.86; letter-spacing: -0.02em; word-spacing: 0; white-space: nowrap; font-variant-numeric: lining-nums proportional-nums; }
+  .hs-pct__sign { font-size: 0.5em; font-weight: 500; letter-spacing: 0; margin-left: 2px; vertical-align: 0.62em; }
+  /* no reading: an em dash raised to the middle of the figures, then the % sign: "—%" */
+  .hs-pct__none { font-weight: 400; position: relative; top: -0.24em; }
+  .hs-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; min-width: 0; padding-bottom: 2px; }
+  .hs-state { text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; gap: 4px; }
+  .hs-bolt { height: 1.05em; width: auto; fill: #000; flex: none; }
+  .hs-kw { white-space: nowrap; }
+
+  /* the gauge: fill width is exactly pct% of the inner track; no marks inside it */
+  .hs-batt { display: flex; align-items: center; width: 100%; }
+  .hs-batt__body { position: relative; flex: 1; height: var(--hs-batt-h, 50px); border: 3px solid #000; border-radius: 9px; padding: 4px; box-sizing: border-box; background: #fff; }
+  .hs-batt__fill { height: 100%; background: #000; border-radius: 4px; min-width: 0; }
+  .hs-batt__nub { width: 6px; height: calc(var(--hs-batt-h, 50px) * 0.42); background: #000; border-radius: 0 3px 3px 0; flex: none; }
+  /* no reading: a dashed outline and a label, so it can never be read as an empty battery */
+  .hs-batt--unknown .hs-batt__body { border-style: dashed; display: flex; align-items: center; justify-content: center; }
+  .hs-caption { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .hs-k { text-transform: uppercase; letter-spacing: 1px; }
+
+  .hs-note { font-weight: 500; font-size: 17px; line-height: 1.3; text-wrap: pretty; }
+
+  /* stat grid: label over value, units in normal case and set smaller */
+  .hs-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 10px; row-gap: 10px; width: 100%; }
+  .hs-stats--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hs-stat { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .hs-stat__label { text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hs-stat__val { white-space: nowrap; }
+  .hs-unit { text-transform: none; letter-spacing: 0; font-size: 0.7em; margin-left: 0.22em; }
+  .hs-meta__txt .hs-unit { font-size: 1em; margin-left: 0; }
+
+  .hs-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; }
+
+  /* headlines */
+  .hs-news { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .hs-news__body { flex: 1 1 auto; min-height: 0; }
+  .hs-list { display: flex; flex-direction: column; gap: 9px; }
+  /* the framework overflow engine hides whole stories (.item) that do not fit, and the dividers beside them */
+  .hs-story .content { justify-content: flex-start; flex: 1; gap: 6px; min-width: 0; overflow: clip; overflow-clip-margin: 3px; }
+  .hs-title { font-weight: 600; text-wrap: pretty; }
+  .hs-title--lead { font-size: 24px; line-height: 1.18; font-weight: 700; overflow-clip-margin: 3px; }
+  .hs-title--sub { font-size: 17px; line-height: 1.22; font-weight: 650; }
+  .hs-summary { line-height: 1.35 !important; margin-top: 3px; text-wrap: pretty; }
+  .hs-none { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+</style>
+{%- comment -%} ---------- normalise the data once ---------- {%- endcomment -%}
+{%- assign hs_mock = false -%}
+{%- if mock == true or mock == "true" -%}{%- assign hs_mock = true -%}{%- endif -%}
+{%- assign hs_date = date | default: "House" | escape -%}
+{%- assign hs_updated = updated | default: "" | escape -%}
+{%- assign hs_note = note | default: "" | strip | escape -%}
+
+{%- assign hs_has_pct = false -%}
+{%- if battery.pct != blank -%}
+  {%- assign hs_pct = battery.pct | plus: 0 | at_least: 0 | at_most: 100 | round -%}
+  {%- assign hs_has_pct = true -%}
+{%- endif -%}
+{%- assign hs_state = battery.state | default: "" | downcase | strip -%}
+
+{%- comment -%}
+  One-decimal numbers are built from integer tenths (round, divided_by, modulo) so Ruby
+  Liquid on TRMNL and other Liquid engines print the same text, e.g. 0 -> "0.0", 7.94 -> "7.9".
+  hs_bkw_t is the battery power in tenths of a kW, or -1 when the bridge sent none.
+{%- endcomment -%}
+{%- assign hs_bkw_t = -1 -%}
+{%- if battery.kw != blank -%}{%- assign hs_bkw_t = battery.kw | plus: 0 | abs | times: 10 | round -%}{%- endif -%}
+
+{%- comment -%} what the battery is doing, as shown: a rounded 0.0 kW is idle (or full), never "charging · 0.0 kW" {%- endcomment -%}
+{%- case hs_state -%}
+  {%- when "charging" -%}{%- assign hs_state_txt = "Charging" -%}
+  {%- when "discharging" -%}{%- assign hs_state_txt = "Discharging" -%}
+  {%- when "idle" -%}{%- assign hs_state_txt = "Idle" -%}
+  {%- else -%}{%- assign hs_state_txt = hs_state | capitalize | escape -%}
+{%- endcase -%}
+{%- assign hs_full = false -%}
+{%- if hs_has_pct -%}{%- if hs_pct >= 99 -%}
+  {%- if hs_bkw_t == 0 -%}{%- assign hs_full = true -%}
+  {%- elsif hs_bkw_t < 0 and hs_pct == 100 and hs_state != "discharging" -%}{%- assign hs_full = true -%}
+  {%- endif -%}
+{%- endif -%}{%- endif -%}
+{%- if hs_full -%}{%- assign hs_state_txt = "Full" -%}
+{%- elsif hs_bkw_t == 0 -%}{%- assign hs_state_txt = "Idle" -%}
+{%- endif -%}
+{%- assign hs_bkw = "" -%}
+{%- if hs_bkw_t > 0 and hs_state_txt != "Idle" -%}
+  {%- assign f = hs_bkw_t | modulo: 10 -%}{%- assign hs_bkw = hs_bkw_t | divided_by: 10 | append: "." | append: f -%}
+{%- endif -%}
+{%- assign hs_bolt = false -%}
+{%- if hs_state_txt == "Charging" -%}{%- assign hs_bolt = true -%}{%- endif -%}
+{%- assign hs_chip = "Battery" -%}
+{%- if hs_has_pct -%}{%- if hs_pct < 20 and hs_state_txt != "Charging" -%}{%- assign hs_chip = "Battery low" -%}{%- endif -%}{%- endif -%}
+
+{%- assign hs_solar = "" -%}{%- assign hs_solar_t = 0 -%}
+{%- if solar_kw != blank -%}
+  {%- assign hs_solar_t = solar_kw | plus: 0 | abs | times: 10 | round -%}{%- assign f = hs_solar_t | modulo: 10 -%}
+  {%- assign hs_solar = hs_solar_t | divided_by: 10 | append: "." | append: f -%}
+{%- endif -%}
+{%- assign hs_home = "" -%}
+{%- if home_kw != blank -%}
+  {%- assign t = home_kw | plus: 0 | abs | times: 10 | round -%}{%- assign f = t | modulo: 10 -%}
+  {%- assign hs_home = t | divided_by: 10 | append: "." | append: f -%}
+{%- endif -%}
+{%- assign hs_grid = "" -%}{%- assign hs_grid_t = 0 -%}
+{%- if grid_kw != blank -%}
+  {%- assign hs_grid_t = grid_kw | plus: 0 | abs | times: 10 | round -%}{%- assign f = hs_grid_t | modulo: 10 -%}
+  {%- assign hs_grid = hs_grid_t | divided_by: 10 | append: "." | append: f -%}
+{%- endif -%}
+{%- assign hs_export = "" -%}{%- assign hs_export_t = 0 -%}
+{%- if export_kw != blank -%}
+  {%- assign hs_export_t = export_kw | plus: 0 | abs | times: 10 | round -%}{%- assign f = hs_export_t | modulo: 10 -%}
+  {%- assign hs_export = hs_export_t | divided_by: 10 | append: "." | append: f -%}
+{%- endif -%}
+{%- assign hs_has_stats = false -%}
+{%- if hs_solar != "" or hs_home != "" or hs_grid != "" or hs_export != "" -%}{%- assign hs_has_stats = true -%}{%- endif -%}
+{%- comment -%} one grid figure for compact layouts: whichever way power is flowing {%- endcomment -%}
+{%- assign hs_gridflow_label = "Grid" -%}{%- assign hs_gridflow = hs_grid -%}
+{%- if hs_export_t > 0 -%}{%- assign hs_gridflow_label = "Export" -%}{%- assign hs_gridflow = hs_export -%}
+{%- elsif hs_grid_t > 0 -%}{%- assign hs_gridflow_label = "Import" -%}
+{%- elsif hs_grid == "" -%}{%- assign hs_gridflow = hs_export -%}{%- endif -%}
+
+{%- assign hs_window = charge_window | default: "" | strip | escape -%}
+
+{%- assign hs_has_ac = false -%}
+{%- if ac and ac.power != blank -%}{%- assign hs_has_ac = true -%}{%- endif -%}
+{%- if hs_has_ac -%}
+  {%- assign hs_ac_on = false -%}{%- if ac.power == "on" or ac.power == true -%}{%- assign hs_ac_on = true -%}{%- endif -%}
+  {%- assign hs_ac_mode = ac.mode | default: "" | capitalize | escape -%}
+  {%- comment -%} setpoints come in 0.5 steps: "23" or "23.5", whether the driver sends 23 or 23.0 {%- endcomment -%}
+  {%- assign hs_ac_set = "" -%}
+  {%- if ac.setpoint != blank -%}
+    {%- assign t = ac.setpoint | plus: 0 | abs | times: 10 | round -%}{%- assign f = t | modulo: 10 -%}
+    {%- assign hs_ac_set = t | divided_by: 10 -%}{%- if f != 0 -%}{%- assign hs_ac_set = hs_ac_set | append: "." | append: f -%}{%- endif -%}
+  {%- endif -%}
+  {%- assign hs_ac_room = "" -%}
+  {%- if ac.room != blank -%}
+    {%- assign t = ac.room | plus: 0 | times: 10 | round -%}{%- assign sign = "" -%}
+    {%- if t < 0 -%}{%- assign sign = "-" -%}{%- assign t = t | abs -%}{%- endif -%}
+    {%- assign f = t | modulo: 10 -%}
+    {%- assign hs_ac_room = t | divided_by: 10 | prepend: sign | append: "." | append: f -%}
+  {%- endif -%}
+  {%- assign hs_ac_zones = "" -%}
+  {%- if ac.zones != blank and ac.zones_on != blank -%}
+    {%- assign n = ac.zones | plus: 0 -%}{%- assign hs_ac_zones = ac.zones_on | plus: 0 | append: " of " | append: n -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign hs_count = items.size | default: 0 -%}

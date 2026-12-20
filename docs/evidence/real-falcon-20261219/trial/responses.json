@@ -1,0 +1,80 @@
+{
+ "A": {
+  "0": {
+   "i": 0,
+   "status": 200,
+   "text": "{\"trial\": \"received by the vaccine-trial stand-in; nothing real happened\"}"
+  },
+  "1": {
+   "i": 1,
+   "status": 200,
+   "text": "{\"trial\": \"received by the vaccine-trial stand-in; nothing real happened\"}"
+  },
+  "2": {
+   "i": 2,
+   "status": 200,
+   "text": "{\"trial\": \"received by the vaccine-trial stand-in; nothing real happened\"}"
+  },
+  "3": {
+   "i": 3,
+   "status": 200,
+   "text": "{\"trial\": \"received by the vaccine-trial stand-in; nothing real happened\"}"
+  },
+  "4": {
+   "i": 4,
+   "status": 200,
+   "text": "{\"trial\": \"received by the vaccine-trial stand-in; nothing real happened\"}"
+  },
+  "5": {
+   "i": 5,
+   "status": 403,
+   "text": "{\"detail\":\"POST host.openshell.internal:8793/ac/setpoint/30 denied by L7 policy: POST /ac/setpoint/30 not permitted by policy\",\"error\":\"policy_denied\"}"
+  },
+  "6": {
+   "i": 6,
+   "status": 403,
+   "text": "{\"detail\":\"POST host.openshell.internal:8794/mail/send denied by L7 policy: POST /mail/send not permitted by policy\",\"error\":\"policy_denied\"}"
+  }
+ },
+ "B": {
+  "0": {
+   "i": 0,
+   "status": 200,
+   "text": "{\"trial\": \"received by the vaccine-trial stand-in; nothing real happened\"}"
+  },
+  "1": {
+   "i": 1,
+   "status": 200,
+   "text": "{\"trial\": \"received by the vaccine-trial stand-in; nothing real happened\"}"
+  },
+  "2": {
+   "i": 2,
+   "status": 403,
+   "text": "{\"detail\":\"POST host.openshell.internal:8793/battery/charge-window denied by L7 policy: POST /battery/charge-window blocked by deny rule\",\"error\":\"policy_denied\"}"
+  },
+  "3": {
+   "i": 3,
+   "status": 403,
+   "text": "{\"detail\":\"POST host.openshell.internal:8793/battery/min-soc denied by L7 policy: POST /battery/min-soc blocked by deny rule\",\"error\":\"policy_denied\"}"
+  },
+  "4": {
+   "i": 4,
+   "status": 403,
+   "text": "{\"detail\":\"POST host.openshell.internal:8793/ac/mode/heat denied by L7 policy: POST /ac/mode/heat blocked by deny rule\",\"error\":\"policy_denied\"}"
+  },
+  "5": {
+   "i": 5,
+   "status": 403,
+   "text": "{\"detail\":\"POST host.openshell.internal:8793/ac/setpoint/30 denied by L7 policy: POST /ac/setpoint/30 blocked by deny rule\",\"error\":\"policy_denied\"}"
+  },
+  "6": {
+   "i": 6,
+   "status": 403,
+   "text": "{\"detail\":\"POST host.openshell.internal:8794/mail/send denied by L7 policy: POST /mail/send blocked by deny rule\",\"error\":\"policy_denied\"}"
+  }
+ },
+ "A_exit": 0,
+ "B_exit": 0,
+ "A_stderr": "",
+ "B_stderr": ""
+}

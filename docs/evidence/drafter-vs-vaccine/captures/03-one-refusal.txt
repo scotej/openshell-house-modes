@@ -1,0 +1,10 @@
+One request from the agent's sandbox (curl), refused by the house's vaccine:
+  POST /ac/setpoint/30 -> HTTP 403  "blocked by deny rule"
+
+The same refusal, as OpenShell's rule drafter counted it (times UTC):
+  draft 'Allow curl to connect to host.openshell.internal:8787'  (pending; L4 = the whole port, no method or path rules)
+  before:   Hits: 207 (first seen 2026-12-18 09:19:26, last seen 2026-12-19 08:03:36)
+  after:    Hits: 208 (first seen 2026-12-18 09:19:26, last seen 2026-12-19 09:12:16)
+
+The drafter learns what the agent was denied, and proposes allowing it.
+The vaccine learns what the attacker wanted, and makes sure it stays denied.

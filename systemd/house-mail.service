@@ -1,0 +1,17 @@
+# ~/.config/systemd/user/house-mail.service  (a user service: no root needed to restart it)
+# Logs: journalctl --user -u house-mail -f
+[Unit]
+Description=Mail bridge for the house agent: reads mail, adds House/ labels, saves reply drafts and archives mail; never sends, deletes or marks mail read (plus attachment scans: Falcon Sandbox or Elastic Defend)
+After=network-online.target
+
+[Service]
+EnvironmentFile=/etc/house/house.env
+EnvironmentFile=/etc/house/mail.env
+# set to your timezone
+Environment=TZ=Australia/Melbourne
+ExecStart=/opt/house/venv/bin/python -u /opt/house/bin/mail-bridge.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

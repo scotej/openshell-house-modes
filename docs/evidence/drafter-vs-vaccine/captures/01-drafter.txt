@@ -1,0 +1,11 @@
+$ openshell rule get sparky
+Chunk: 99c58b39-aa0d-403d-a7b6-ed1d4b4eabec
+  Status: pending
+  Rule: allow_host_openshell_internal_8787
+  Binary: /usr/bin/curl
+  Confidence: 50%
+  Rationale: Allow curl to connect to host.openshell.internal:8787.
+  Application: candidate invalid: network endpoint ambiguity validation failed:; network policies 'house-night' endpoint[0] (host.openshell.internal:8787) and 'allow_host_openshell_internal_8787' endpoint[0] (host.openshell.internal:8787) overlap on port(s) 8787 with conflicting metadata: allowed_ips=["172.16.0.0/12"] vs []; advisor_proposed=false vs true
+  Endpoints: host.openshell.internal:8787 [L4]
+  Binaries: /usr/bin/curl
+  Hits: 208 (first seen 2026-12-18 09:19:26, last seen 2026-12-19 09:12:16)

@@ -1,0 +1,20 @@
+{
+  "date": "Saturday 19 December",
+  "updated": "14:50",
+  "note": "Battery nearly full, exporting 4.1 kW to the grid",
+  "battery": {"pct": 96, "state": "charging", "kw": 1.2},
+  "solar_kw": 7.9,
+  "home_kw": 2.6,
+  "grid_kw": 0.0,
+  "export_kw": 4.1,
+  "charge_window": "00:00–06:00",
+  "ac": {"power": "on", "mode": "cool", "setpoint": 23, "room": 26.5, "zones_on": 3, "zones": 4},
+  "items": [
+    {"title": "Reserve Bank holds the cash rate steady as inflation eases for a third straight month", "summary": "The central bank left rates unchanged at its final meeting of the year, saying price pressures are easing but the jobs market is still tight. Economists now expect the first cut by autumn.", "source": "NEWS", "age": "1H"},
+    {"title": "Heatwave warning for much of New South Wales and the ACT as temperatures climb towards 40 degrees across the weekend", "summary": "", "source": "WEATHER", "age": "2H"},
+    {"title": "Storms bring down power lines across the city's west, leaving thousands of homes without electricity", "summary": "", "source": "NEWS", "age": "3H"},
+    {"title": "Energy regulator says household power prices should fall slightly from January", "summary": "", "source": "NEWS", "age": "5H"},
+    {"title": "Australia set 312 to win on the final day of the third Test in Perth", "summary": "", "source": "NEWS", "age": "6H"}
+  ],
+  "mock": true
+}

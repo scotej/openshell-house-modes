@@ -1,0 +1,4 @@
+NAME              CREATED              PHASE
+sparky            2026-12-17 10:17:28  Ready
+trial-a-mxugq2sw  2026-12-19 13:38:23  Ready
+trial-b-mxugq2sw  2026-12-19 13:38:23  Ready

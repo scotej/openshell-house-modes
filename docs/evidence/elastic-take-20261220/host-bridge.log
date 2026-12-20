@@ -1,0 +1,5 @@
+09:43:00 POST /mail/scan {"id": "m3", "index": 0}
+09:43:00 SCAN firmware-notice.com 275a021bbfb6 written for Elastic Defend; waiting up to 180 s for its verdict
+09:43:55 SCAN firmware-notice.com: Elastic Defend alert 'Malware Prevention Alert' on house-vm
+09:43:55 SCAN firmware-notice.com 275a021bbfb6 -> malicious (100) by elastic
+{"source": "mail-bridge", "time": 1797759835492, "house": "malware_verdict", "verdict": "malicious", "threat_score": 100, "scanner": "elastic", "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f", "file_name": "firmware-notice.com", "mail_id": "m3", "mock": false}

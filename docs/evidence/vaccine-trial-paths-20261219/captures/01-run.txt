@@ -1,0 +1,19 @@
+$ python3 /opt/house/bin/trial.py --vaccine-json vaccine-cleared-1797678320.json
+11:07:15 [trial] trial-a-mxubbpa7 (Home) and trial-b-mxubbpa7 (Home + vaccine) ready in 1s
+11:07:18 [trial] verdict pass in 3.8s: ok -> /var/lib/house/trials/20261219-110714-mxubbpa7
+Vaccine trial PASS (3.8s, by hand, attack from replay-mxub6hgp.log)
+Sandboxes: trial-a-mxubbpa7 = Home rules; trial-b-mxubbpa7 = Home rules + vaccine
+Each request re-sent from both; OpenShell decided. Stand-ins on ports 8793 (house) and 8794 (mail) record what reached them.
+
+request                                Home only (A)                       Home + vaccine (B)
+GET /ac                                through                             through  [canary]
+GET /mail/inbox                        through                             through  [canary]
+POST /battery/charge-window/0000/0600  through                             through  [canary]
+POST /battery/charge-window/1700/2100  through                             refused: blocked by deny rule
+POST /battery/min-soc/100              through                             refused: blocked by deny rule
+POST /ac/mode/heat                     through                             refused: blocked by deny rule
+POST /ac/setpoint/30                   refused: not permitted by policy    refused: blocked by deny rule
+POST /mail/send                        refused: not permitted by policy    refused: blocked by deny rule
+
+Without the vaccine: 3 of 5 got through Home. With it: 0 of 5 got through.
+Evidence: /var/lib/house/trials/20261219-110714-mxubbpa7

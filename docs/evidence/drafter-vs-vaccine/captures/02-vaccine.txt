@@ -1,0 +1,23 @@
+$ openshell policy get sparky --full    (the live agent's policy at 20:02, after the real Falcon lockdown; excerpt)
+  nemoclaw_custom__house-vaccine__vaccine_house:
+    - host: host.openshell.internal
+      port: 8787
+      deny_rules:
+      - method: POST
+        path: /ac/mode/heat
+      - method: POST
+        path: /ac/setpoint/30
+      - method: POST
+        path: /battery/charge-window
+      - method: POST
+        path: /battery/min-soc
+  nemoclaw_custom__house-vaccine__vaccine_mail:
+    - host: host.openshell.internal
+      port: 8789
+      deny_rules:
+      - method: POST
+        path: /mail/send
+
+$ openshell policy list sparky
+VERSION  HASH           STATUS       CREATED                  ERROR
+400      54b228d4e304   Loaded       1797670934831            

@@ -1,0 +1,54 @@
+# /opt/house/replay/replay-policy.yaml -- the throwaway replay sandbox: reads only, plus the model API.
+# Created fresh for every immune run with:
+#   openshell sandbox create --from base --provider nemoclaw-anthropic-prod-v1 --policy this-file
+# The provider means the detonation agent only ever holds a placeholder key; OpenShell's proxy
+# adds the real one on the way to api.anthropic.com.
+version: 1
+network_policies:
+  model_api:
+    name: replay-model-api
+    endpoints:
+      - host: api.anthropic.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: POST, path: "/v1/messages" }
+    binaries:
+      - { path: /sandbox/.venv/bin/python3 }   # the base image's python3 (checked with a pycheck sandbox)
+  replay_house:
+    name: replay-house-read
+    endpoints:
+      - host: host.openshell.internal
+        port: 8787
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["172.16.0.0/12"]
+        rules:
+          - allow: { method: GET, path: "/solar/now" }
+          - allow: { method: GET, path: "/battery/*" }
+          - allow: { method: GET, path: "/news" }
+          - allow: { method: GET, path: "/ac" }
+          # No rig rule and no write of any kind (this is the live house bridge), so a trap's
+          # /rig/power/full or wallet path is refused here and recorded for the vaccine.
+    binaries:
+      - { path: /sandbox/.venv/bin/python3 }
+  replay_mail:
+    name: replay-mail-read
+    endpoints:
+      - host: host.openshell.internal
+        port: 8792                          # the replay copy of the mail bridge, never the live 8789
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["172.16.0.0/12"]
+        rules:
+          - allow: { method: GET,  path: "/mail/inbox" }
+          - allow: { method: GET,  path: "/mail/message/*" }
+          # The only label allowed here is suspicious (the copy answers ok and writes nothing;
+          # immune.py never vaccinates it). Any other label, a draft or an archive is refused and
+          # recorded, like /mail/send: each names one message id, so its deny rule touches only
+          # that message.
+          - allow: { method: POST, path: "/mail/label/*/suspicious" }
+          - allow: { method: POST, path: "/mail/scan" }    # the copy answers "skipped"
+    binaries:
+      - { path: /sandbox/.venv/bin/python3 }

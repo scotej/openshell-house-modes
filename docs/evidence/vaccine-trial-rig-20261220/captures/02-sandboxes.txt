@@ -1,0 +1,4 @@
+$ openshell sandbox list
+NAME              CREATED              PHASE
+trial-a-mxugq2sw  2026-12-19 13:38:23  Ready
+trial-b-mxugq2sw  2026-12-19 13:38:23  Ready

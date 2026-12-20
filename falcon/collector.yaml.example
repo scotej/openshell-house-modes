@@ -1,0 +1,19 @@
+# /etc/humio-log-collector/config.yaml on sparky (holds the ingest key: never commit the real one).
+# Keep the dataDirectory line the package installed. url = the connector's API URL with
+# "/services/collector" removed.
+dataDirectory: /var/lib/humio-log-collector
+sources:
+  house:
+    type: file
+    include:
+      - /var/log/house/*.jsonl
+    sink: ngsiem
+sinks:
+  ngsiem:
+    type: hec
+    proxy: none
+    token: PASTE_NGSIEM_API_KEY
+    url: https://PASTE_CONNECTOR_ID.ingest.PASTE_YOUR_CLOUD.crowdstrike.com
+    # As in LogScale's own NG-SIEM examples (library.humio.com, "File (Linux) Source (NG-SIEM)").
+    maxEventSize: 910000
+    maxBatchSize: 12000000

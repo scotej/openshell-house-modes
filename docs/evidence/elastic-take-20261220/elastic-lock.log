@@ -1,0 +1,3 @@
+20:42:40 elastic-lock: watching House: repeated OpenShell blocks, House: malicious mail attachment from 2026-12-20T09:42:40.000Z every 10 s
+20:44:20 ALERT House: malicious mail attachment (710d5badf15a) -> lockdown, mail m3
+20:44:48 lockdown answered 200

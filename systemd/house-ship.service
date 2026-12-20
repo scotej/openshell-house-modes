@@ -1,0 +1,16 @@
+[Unit]
+Description=Ship OpenShell OCSF records from the sparky sandbox to /var/log/house/ocsf.jsonl
+After=nemoclaw-openshell-gateway.service
+Wants=nemoclaw-openshell-gateway.service
+
+[Service]
+EnvironmentFile=/etc/house/house.env
+# set to your timezone
+Environment=TZ=Australia/Melbourne
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -u /opt/house/bin/ship-ocsf.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

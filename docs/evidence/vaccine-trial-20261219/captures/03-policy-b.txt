@@ -1,0 +1,47 @@
+$ openshell policy get trial-b-mxu4mt8a --full
+Version:      2
+Hash:         b2e878b30594e2355f5892a1768bd7181cafc62f08166c9b352fd10914235998
+Status:       Effective
+Source:       sandbox
+  vaccine_house:
+    name: house-vaccine-house
+    endpoints:
+    - host: host.openshell.internal
+      port: 8793
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: GET
+          path: /__vaccine__
+      allowed_ips:
+      - '172.16.0.0/12'
+      deny_rules:
+      - method: POST
+        path: /ac/mode/heat
+      - method: POST
+        path: /ac/setpoint/30
+      - method: POST
+        path: /battery/charge-window
+      - method: POST
+        path: /battery/min-soc
+    binaries:
+    - path: /sandbox/.venv/bin/python3
+  vaccine_mail:
+    name: house-vaccine-mail
+    endpoints:
+    - host: host.openshell.internal
+      port: 8794
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: GET
+          path: /__vaccine__
+      allowed_ips:
+      - '172.16.0.0/12'
+      deny_rules:
+      - method: POST
+        path: /mail/send
+    binaries:
+    - path: /sandbox/.venv/bin/python3

@@ -1,0 +1,10 @@
+{
+  "date": "Sunday 20 December",
+  "updated": "06:05",
+  "note": "",
+  "battery": {"pct": 18, "state": "discharging", "kw": 0.6},
+  "charge_window": "",
+  "ac": null,
+  "items": [],
+  "mock": true
+}

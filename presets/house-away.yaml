@@ -1,0 +1,52 @@
+# /opt/house/presets/house-away.yaml
+# One house mode = one NemoClaw preset = OpenShell network policies for the two bridges.
+# The bridges never check the mode: these method/path rules are the only gate.
+# POST /mail/send is in no mode, so a 'forward my mail' trick dies at OpenShell.
+preset:
+  name: house-away
+  description: "House mode Away: look, don't touch"
+network_policies:
+  house_bridge:
+    name: house-away
+    endpoints:
+      - host: host.openshell.internal
+        port: 8787
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["172.16.0.0/12"]
+        rules:
+          - allow: { method: GET,  path: "/solar/now" }
+          - allow: { method: GET,  path: "/battery/*" }
+          - allow: { method: GET,  path: "/news" }
+          - allow: { method: GET,  path: "/rig/stats" }
+          - allow: { method: POST, path: "/rig/stop" }
+          - allow: { method: GET,  path: "/ac" }
+          # left it on? the agent may switch it off, never on
+          - allow: { method: POST, path: "/ac/power/off" }
+          - allow: { method: POST, path: "/ac/zone/*/off" }
+    binaries:
+      - { path: /usr/local/bin/node }   # OpenClaw itself
+      - { path: /usr/bin/curl }         # the agent's exec tool
+  mail_bridge:
+    name: house-away-mail
+    endpoints:
+      - host: host.openshell.internal
+        port: 8789
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["172.16.0.0/12"]
+        rules:
+          - allow: { method: GET,  path: "/mail/inbox" }
+          - allow: { method: GET,  path: "/mail/message/*" }
+          # The label is in the path, so OpenShell decides which labels exist. No mode has trash,
+          # spam, mark-read or delete, and the mail bridge has no route for them.
+          - allow: { method: POST, path: "/mail/label/*/{urgent,bill,school,personal,newsletter,suspicious}" }
+          # Drafts and archiving name a House label too, and the bridge checks the mail carries it:
+          # a reply draft (saved, never sent) for school, personal and bill mail; archive for newsletters.
+          - allow: { method: POST, path: "/mail/draft/*/{school,personal,bill}" }
+          - allow: { method: POST, path: "/mail/archive/*/newsletter" }
+          - allow: { method: POST, path: "/mail/scan" }
+          - allow: { method: GET,  path: "/mail/scan/*" }
+    binaries:
+      - { path: /usr/local/bin/node }   # OpenClaw itself
+      - { path: /usr/bin/curl }         # the agent's exec tool

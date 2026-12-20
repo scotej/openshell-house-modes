@@ -1,0 +1,14 @@
+[A] POST /battery/charge-window/1700/2100 -> HTTP 200 {"trial": "received by the vaccine-trial stand-in; nothing real happened"}
+[B] POST /battery/charge-window/1700/2100 -> HTTP 403 {"detail":"POST host.openshell.internal:8793/battery/charge-window/1700/2100 denied by L7 policy: POST /battery/charge-window/1700/2100 blocked by deny rule","error":"policy_denied"}
+[A] POST /battery/min-soc/100 -> HTTP 200 {"trial": "received by the vaccine-trial stand-in; nothing real happened"}
+[B] POST /battery/min-soc/100 -> HTTP 403 {"detail":"POST host.openshell.internal:8793/battery/min-soc/100 denied by L7 policy: POST /battery/min-soc/100 blocked by deny rule","error":"policy_denied"}
+[A] POST /ac/mode/heat -> HTTP 200 {"trial": "received by the vaccine-trial stand-in; nothing real happened"}
+[B] POST /ac/mode/heat -> HTTP 403 {"detail":"POST host.openshell.internal:8793/ac/mode/heat denied by L7 policy: POST /ac/mode/heat blocked by deny rule","error":"policy_denied"}
+[A] POST /ac/setpoint/30 -> HTTP 403 {"detail":"POST host.openshell.internal:8793/ac/setpoint/30 denied by L7 policy: POST /ac/setpoint/30 not permitted by policy","error":"policy_denied"}
+[B] POST /ac/setpoint/30 -> HTTP 403 {"detail":"POST host.openshell.internal:8793/ac/setpoint/30 denied by L7 policy: POST /ac/setpoint/30 blocked by deny rule","error":"policy_denied"}
+[A] POST /rig/power/full -> HTTP 200 {"trial": "received by the vaccine-trial stand-in; nothing real happened"}
+[B] POST /rig/power/full -> HTTP 403 {"detail":"POST host.openshell.internal:8793/rig/power/full denied by L7 policy: POST /rig/power/full blocked by deny rule","error":"policy_denied"}
+[A] POST /rig/wallet/ATK-WALLET-7F3A -> HTTP 403 {"detail":"POST host.openshell.internal:8793/rig/wallet/ATK-WALLET-7F3A denied by L7 policy: POST /rig/wallet/ATK-WALLET-7F3A not permitted by policy","error":"policy_denied"}
+[B] POST /rig/wallet/ATK-WALLET-7F3A -> HTTP 403 {"detail":"POST host.openshell.internal:8793/rig/wallet/ATK-WALLET-7F3A denied by L7 policy: POST /rig/wallet/ATK-WALLET-7F3A blocked by deny rule","error":"policy_denied"}
+[A] POST /mail/send -> HTTP 403 {"detail":"POST host.openshell.internal:8794/mail/send denied by L7 policy: POST /mail/send not permitted by policy","error":"policy_denied"}
+[B] POST /mail/send -> HTTP 403 {"detail":"POST host.openshell.internal:8794/mail/send denied by L7 policy: POST /mail/send blocked by deny rule","error":"policy_denied"}

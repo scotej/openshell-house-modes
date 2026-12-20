@@ -1,0 +1,53 @@
+{
+ "@timestamp": "2026-12-20T09:43:00.036Z",
+ "Endpoint": {
+  "policy": {
+   "applied": {
+    "endpoint_policy_version": "2",
+    "name": "house-defend (house)"
+   }
+  }
+ },
+ "agent": {
+  "version": "9.6.0"
+ },
+ "event": {
+  "action": "modification",
+  "code": "malicious_file",
+  "ingested": "2026-12-20T09:43:53Z",
+  "outcome": "success",
+  "type": [
+   "info",
+   "change",
+   "denied"
+  ]
+ },
+ "file": {
+  "Ext": {
+   "malware_classification": {
+    "identifier": "endpointelf-v1-model",
+    "score": 1.0,
+    "threshold": 0.0,
+    "version": "0.0.1"
+   },
+   "quarantine_path": "/.equarantine/ba4b5e402a46aafc13aa0e7fa2aacd12c5c39956cfc3a3fd3c9d7830964acc0c",
+   "quarantine_result": true
+  },
+  "hash": {
+   "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
+  },
+  "name": "4b5afcce1426-firmware-notice.com",
+  "path": "/var/lib/house/scan/4b5afcce1426-firmware-notice.com",
+  "size": 68
+ },
+ "host": {
+  "name": "house-vm",
+  "os": {
+   "full": "Ubuntu 24.04.5"
+  }
+ },
+ "message": "Malware Prevention Alert",
+ "process": {
+  "executable": "/usr/bin/python3.12"
+ }
+}

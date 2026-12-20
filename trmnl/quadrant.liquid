@@ -1,0 +1,46 @@
+<div class="layout layout--col layout--top layout--left layout--stretch-x hs hs-q">
+  <div class="hs-meta hs-q__top">
+    <span class="label label--small label--filled hs-chip">{{ hs_chip }}</span>
+    <span class="hs-push">
+      {%- if hs_mock %}<span class="label label--small label--outline hs-chip hs-chip--alt">Demo</span>{% endif -%}
+      {%- if hs_updated != "" %}<span class="label label--small label--outline hs-pill">{{ hs_updated }}</span>{% endif -%}
+    </span>
+  </div>
+
+  <div class="hs-hero">
+    <div class="hs-hero__top">
+      <span class="hs-serif hs-pct">{% if hs_has_pct %}{{ hs_pct }}<span class="hs-pct__sign">%</span>{% else %}<span class="hs-pct__none">&mdash;</span><span class="hs-pct__sign">%</span>{% endif %}</span>
+      <div class="hs-stack">
+        {%- if hs_state_txt != "" %}
+        <span class="label label--small hs-state">{% if hs_bolt %}<svg class="hs-bolt" viewBox="0 0 12 20" aria-hidden="true"><path d="M7.5 0 0 11.5h5L3.5 20 12 7.8H7z"/></svg>{% endif %}{{ hs_state_txt }}</span>
+        {%- endif %}
+        {%- if hs_bkw != "" %}
+        <span class="value value--small hs-kw">{{ hs_bkw }}<span class="hs-unit">kW</span></span>
+        {%- endif %}
+      </div>
+    </div>
+    <div class="hs-batt{% unless hs_has_pct %} hs-batt--unknown{% endunless %}" role="img" aria-label="Battery {% if hs_has_pct %}{{ hs_pct }} percent{% else %}reading unavailable{% endif %}">
+      <div class="hs-batt__body">
+        {%- if hs_has_pct %}<div class="hs-batt__fill" style="width: {{ hs_pct }}%"></div>
+        {%- else %}<span class="label label--small hs-k">No reading</span>{% endif -%}
+      </div>
+      <div class="hs-batt__nub"></div>
+    </div>
+    {%- if hs_solar != "" %}
+    <div class="hs-row">
+      <span class="label label--small hs-k">Solar</span>
+      <span class="value value--xsmall hs-stat__val">{{ hs_solar }}<span class="hs-unit">kW</span></span>
+    </div>
+    {%- endif %}
+  </div>
+</div>
+<style>
+  /* chip row on top, the battery block sits on the bottom edge */
+  .hs-q { justify-content: space-between; gap: 8px; }
+  .hs-q__top { width: 100%; }
+  .hs-q .hs-push { margin-left: auto; display: flex; gap: 5px; flex: none; }
+  .hs-q .hs-hero { gap: 10px; }
+  .hs-q .hs-pct { font-size: 74px; }
+  .hs-q .hs-batt { --hs-batt-h: 44px; }
+  .hs-q .hs-row { align-items: center; }
+</style>

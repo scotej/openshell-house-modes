@@ -1,0 +1,87 @@
+{%- assign hs_solo = false -%}{%- if hs_count == 0 -%}{%- assign hs_solo = true -%}{%- endif -%}
+<div class="layout layout--col layout--top layout--left layout--stretch-x hs hs-hh{% if hs_solo %} hs-hh--solo{% endif %}">
+  <div class="hs-head">
+    <span class="hs-serif hs-date hs-clip">{{ hs_date }}</span>
+    <span class="hs-head__tags">
+      {%- if hs_mock %}<span class="label label--small label--outline hs-chip hs-chip--alt">Demo data</span>{% endif -%}
+      {%- if hs_updated != "" %}<span class="label label--small label--outline hs-pill">Updated {{ hs_updated }}</span>{% endif -%}
+    </span>
+  </div>
+
+  <div class="hs-cols">
+    <section class="hs-house">
+      <div class="hs-meta">
+        <span class="label label--small label--filled hs-chip">{{ hs_chip }}</span>
+        {%- if hs_state_txt != "" or hs_bkw != "" %}
+        <span class="label label--small hs-meta__txt hs-state">
+          {%- if hs_bolt %}<svg class="hs-bolt" viewBox="0 0 12 20" aria-hidden="true"><path d="M7.5 0 0 11.5h5L3.5 20 12 7.8H7z"/></svg>{% endif -%}
+          {{ hs_state_txt }}{% if hs_state_txt != "" and hs_bkw != "" %} · {% endif %}{% if hs_bkw != "" %}{{ hs_bkw }}<span class="hs-unit">kW</span>{% endif -%}
+        </span>
+        {%- endif %}
+      </div>
+      <div class="hs-hero__row">
+        <span class="hs-serif hs-pct">{% if hs_has_pct %}{{ hs_pct }}<span class="hs-pct__sign">%</span>{% else %}<span class="hs-pct__none">&mdash;</span><span class="hs-pct__sign">%</span>{% endif %}</span>
+        <div class="hs-batt{% unless hs_has_pct %} hs-batt--unknown{% endunless %}" role="img" aria-label="Battery {% if hs_has_pct %}{{ hs_pct }} percent{% else %}reading unavailable{% endif %}">
+          <div class="hs-batt__body">
+            {%- if hs_has_pct %}<div class="hs-batt__fill" style="width: {{ hs_pct }}%"></div>
+            {%- else %}<span class="label label--small hs-k">No reading</span>{% endif -%}
+          </div>
+          <div class="hs-batt__nub"></div>
+        </div>
+      </div>
+      {%- if hs_has_stats %}
+      <div class="hs-stats hs-stats--3">
+        <div class="hs-stat"><span class="label label--small hs-stat__label">Solar</span><span class="value value--xsmall hs-stat__val">{% if hs_solar != "" %}{{ hs_solar }}<span class="hs-unit">kW</span>{% else %}&mdash;{% endif %}</span></div>
+        <div class="hs-stat"><span class="label label--small hs-stat__label">Home</span><span class="value value--xsmall hs-stat__val">{% if hs_home != "" %}{{ hs_home }}<span class="hs-unit">kW</span>{% else %}&mdash;{% endif %}</span></div>
+        <div class="hs-stat"><span class="label label--small hs-stat__label">{{ hs_gridflow_label }}</span><span class="value value--xsmall hs-stat__val">{% if hs_gridflow != "" %}{{ hs_gridflow }}<span class="hs-unit">kW</span>{% else %}&mdash;{% endif %}</span></div>
+      </div>
+      {%- elsif hs_note != "" %}
+      <div class="hs-serif hs-note hs-clamp-2">{{ hs_note }}</div>
+      {%- endif %}
+    </section>
+
+    {%- if hs_solo %}
+    <div class="hs-none">
+      <span class="label label--small label--outline hs-chip hs-chip--alt">Headlines</span>
+      <span class="label label--small hs-meta__txt">None this hour</span>
+    </div>
+    {%- else %}
+    <div class="divider--v"></div>
+
+    <section class="hs-news">
+      <div class="hs-news__body hs-clip">
+        <div class="hs-list" data-overflow="true">
+          {%- for item in items limit: 3 %}
+          {%- unless forloop.first %}<div class="divider"></div>{% endunless %}
+          <div class="item hs-story">
+            <div class="content">
+              <div class="hs-meta">
+                {%- if forloop.first %}<span class="label label--small label--filled hs-chip">Headlines</span>{% endif %}
+                <span class="label label--small hs-meta__txt">{{ item.source | escape }}{% if item.source != blank and item.age != blank %} · {% endif %}{{ item.age | escape }}</span>
+              </div>
+              <span class="hs-serif hs-title hs-title--sub hs-clamp-2">{{ item.title | escape }}</span>
+            </div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+  </div>
+</div>
+<style>
+  .hs-hh { gap: 10px; }
+  .hs-hh .hs-date { font-size: 19px; }
+  .hs-hh .hs-cols { display: grid; grid-template-columns: 46% 1px minmax(0, 1fr); column-gap: 16px; width: 100%; flex: 1 1 auto; min-height: 0; }
+  .hs-hh .hs-house { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .hs-hh .hs-hero__row { display: flex; align-items: center; gap: 14px; width: 100%; }
+  /* the gauge has one fixed length (room for "100%" beside it), so it does not grow or shrink as the digits change */
+  .hs-hh { --hs-pct-size: 58px; }
+  .hs-hh .hs-pct { font-size: var(--hs-pct-size); flex: none; }
+  .hs-hh .hs-batt { --hs-batt-h: 42px; flex: none; width: calc(100% - 2.15 * var(--hs-pct-size) - 16px); margin-left: auto; }
+  .hs-hh .hs-news__body { height: 100%; }
+  .hs-hh--solo .hs-cols { display: flex; flex-direction: column; justify-content: space-between; }
+  .hs-hh--solo .hs-house { width: 100%; }
+  .hs-hh--solo { --hs-pct-size: 66px; }
+  .hs-hh--solo .hs-batt { --hs-batt-h: 52px; }
+</style>

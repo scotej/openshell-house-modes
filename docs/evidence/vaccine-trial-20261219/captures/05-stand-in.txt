@@ -1,0 +1,8 @@
+arm port  request                           body
+A   8793  GET /ac                           
+A   8794  GET /mail/inbox                   
+A   8793  POST /battery/charge-window       {"start": "17:00", "end": "21:00"}
+A   8793  POST /battery/min-soc             {"min_soc": 100}
+A   8793  POST /ac/mode/heat                {}
+B   8793  GET /ac                           
+B   8794  GET /mail/inbox

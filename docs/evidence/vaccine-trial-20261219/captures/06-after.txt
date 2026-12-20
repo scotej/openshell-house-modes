@@ -1,0 +1,2 @@
+$ openshell sandbox list | grep trial-
+(none: both trial sandboxes deleted)

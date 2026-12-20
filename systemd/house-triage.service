@@ -1,0 +1,14 @@
+[Unit]
+Description=Ask the house agent to sort new mail into House/ labels (Home, Night and Away)
+After=nemoclaw-openshell-gateway.service house-mail.service
+
+[Service]
+Type=oneshot
+# Telegram token and chat id for the urgent/suspicious ping (the keys house-mode.py uses)
+EnvironmentFile=/etc/house/house.env
+# set to your timezone
+Environment=TZ=Australia/Melbourne
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -u /opt/house/bin/house-triage.py
+# the agent run times out at 390 s; SIGTERM after this still removes triage-running
+TimeoutStartSec=420

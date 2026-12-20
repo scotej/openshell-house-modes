@@ -1,0 +1,54 @@
+# Next-Gen SIEM > Data onboarding > Parsers > create "openshell-ocsf". Paste only the CQL under
+# `script: |` into the Parser script box, and set every tagFields entry under "Fields to tag", or
+# `#event.module = "openshell"` will match nothing. Tests: Import tests > sample-events.jsonl (plain text).
+# "Use CPS" requires event.category[] and event.type[]; values are from the ECS 8.11 allowed lists.
+# observer.type "proxy": OpenShell enforces policy as an egress proxy (CPS observer.type list).
+# Handles both files the LogScale Collector ships from sparky:
+#   /var/log/house/ocsf.jsonl   OpenShell OCSF records (+ house_mode, house_locked)
+#   /var/log/house/house.jsonl  house events: mode_change, malware_verdict, vaccine, ...
+name: openshell-ocsf
+$schema: https://schemas.humio.com/parser/v0.3.0
+script: |
+  parseJson()
+  | case {
+      time = * | parseTimestamp(field=time, format="unixtimeMillis") ;
+      * ;
+    }
+  | Vendor := "nvidia"
+  | event.module := "openshell"
+  | event.kind := "event"
+  | observer.type := "proxy"
+  | case {
+      source = "openshell" | event.dataset := "openshell.ocsf" ;
+      source = * | event.dataset := format("house.%s", field=source) ;
+      * | event.dataset := "house" ;
+    }
+  | case {
+      action = "Denied" | event.outcome := "failure" ;
+      action = "Allowed" | event.outcome := "success" ;
+      * ;
+    }
+  | case {
+      source = "openshell" | array:append(array="event.category[]", values=["network"]) ;
+      house = "malware_verdict" | array:append(array="event.category[]", values=["malware"]) ;
+      * | array:append(array="event.category[]", values=["configuration"]) ;
+    }
+  | case {
+      action = "Denied" | array:append(array="event.type[]", values=["denied"]) ;
+      action = "Allowed" | array:append(array="event.type[]", values=["allowed"]) ;
+      source = "openshell" | array:append(array="event.type[]", values=["connection"]) ;
+      house = /^(mode_change|reapply|vaccine|vaccine_loaded|vaccine_cleared)$/ | array:append(array="event.type[]", values=["change"]) ;
+      * | array:append(array="event.type[]", values=["info"]) ;
+    }
+  | Cps.version := "1.0.0"
+  | ecs.version := "8.11.0"
+  | Parser.version := "1.0.0"
+tagFields:
+  - Cps.version
+  - Vendor
+  - ecs.version
+  - event.dataset
+  - event.kind
+  - event.module
+  - event.outcome
+  - observer.type
