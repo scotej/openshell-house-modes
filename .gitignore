@@ -1,4 +1,4 @@
-# Secrets: real env files and any credentials. The *.env.example files are committed.
+# Share the templates in setup/env/ and keep filled-in copies local.
 *.env
 !*.env.example
 .env
@@ -7,10 +7,10 @@ credentials.json
 *.pem
 *.key
 
-# Private working folder
+# Local scratch space
 st/
 
-# Runtime state (normally in /var/lib/house; ignored here in case HOUSE_STATE points into the repo)
+# These usually live in /var/lib/house, but HOUSE_STATE can point into the checkout.
 state.json
 state.json.tmp
 vaccine.json
@@ -33,29 +33,31 @@ fox-writes-paused
 trials/
 /evidence/
 
-# Logs (normally in /var/log/house) and replay logs, which can hold mail text
+# Replay logs can contain the text of an email.
 *.log
 house.jsonl
 ocsf.jsonl
 replay-*.log
 
-# Mail dumps and the EICAR test file (the repo keeps EICAR base64 inside mail-bridge.py)
+# Raw mail and scanner samples, including the EICAR test file
 *.eml
 *.mbox
 mail-dump*
 eicar*
 *.com
 
-# Python and editors
+# Python environments, bytecode and local tools
 __pycache__/
 *.pyc
 .venv/
 venv/
 .claude/
 
-# Committed examples that the patterns above would otherwise hide
+# The README's trial command reads both of these examples.
 !docs/examples/vaccine-example.json
 !docs/examples/replay-example.log
+
+# These three logs document the Elastic run.
 !docs/evidence/elastic-take-20261220/host-bridge.log
 !docs/evidence/elastic-take-20261220/immune.log
 !docs/evidence/elastic-take-20261220/elastic-lock.log
